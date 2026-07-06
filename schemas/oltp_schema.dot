@@ -1,0 +1,36 @@
+
+digraph OLTP {
+  graph [rankdir=LR, fontsize=10, labelloc="t", label="NightBite OLTP Logical Schema (3NF)"];
+  node [shape=record, fontsize=9];
+  edge [fontsize=8];
+
+  city [label="{city|PK city_id\lcity_name\lcountry_code\lcountry_name\l}"];
+  customer [label="{customer|PK customer_id\lUK customer_code\lfirst_name\llast_name\lemail\lphone\l}"];
+  address [label="{address|PK address_id\lFK customer_id\lFK city_id\lstreet\lhouse_number\laddress_label\l}"];
+  restaurant [label="{restaurant|PK restaurant_id\lUK restaurant_code\lFK city_id\lrestaurant_name\lstreet\lphone\lemail\l}"];
+  restaurant_category [label="{restaurant_category|PK category_id\lcategory_name\l}"];
+  restaurant_category_link [label="{restaurant_category_link|PK/FK restaurant_id\lPK/FK category_id\l}"];
+  menu_category [label="{menu_category|PK menu_category_id\lmenu_category_name\l}"];
+  menu_item [label="{menu_item|PK menu_item_id\lUK item_code\lFK restaurant_id\lFK menu_category_id\litem_name\lprice\l}"];
+  courier [label="{courier|PK courier_id\lUK courier_code\lname\lphone\ltransport_type\l}"];
+  app_order [label="{app_order|PK order_id\lUK order_code\lFK customer_id\lFK restaurant_id\lFK delivery_address_id\lFK courier_id\lorder_time\lstatus\l}"];
+  order_item [label="{order_item|PK order_item_id\lFK order_id\lFK menu_item_id\lquantity\lunit_price\l}"];
+  payment [label="{payment|PK payment_id\lUK payment_code\lFK order_id\lmethod\lstatus\lamount\l}"];
+  review [label="{review|PK review_id\lFK order_id\lrating\lcomment\l}"];
+
+  customer -> address [label="1:N"];
+  city -> address [label="1:N"];
+  city -> restaurant [label="1:N"];
+  restaurant -> restaurant_category_link [label="1:N"];
+  restaurant_category -> restaurant_category_link [label="1:N"];
+  restaurant -> menu_item [label="1:N"];
+  menu_category -> menu_item [label="1:N"];
+  customer -> app_order [label="1:N"];
+  restaurant -> app_order [label="1:N"];
+  address -> app_order [label="1:N"];
+  courier -> app_order [label="1:N"];
+  app_order -> order_item [label="1:N"];
+  menu_item -> order_item [label="1:N"];
+  app_order -> payment [label="1:1"];
+  app_order -> review [label="1:0..1"];
+}

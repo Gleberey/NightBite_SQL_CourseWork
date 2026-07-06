@@ -1,0 +1,7 @@
+restaurant_code,restaurant_name,city_name,country_code,country_name,street,phone,email,category_names,opened_date
+REST001,Midnight Pizza,Vilnius,LT,Lithuania,Pica Street 1,+37065020001,pizza@nightbite.local,Pizza|Fast Food,2025-10-01
+REST002,Sushi Moon,Vilnius,LT,Lithuania,Sushi Avenue 5,+37065020002,sushi@nightbite.local,Sushi|Asian,2025-10-05
+REST003,Burger Lab,Kaunas,LT,Lithuania,Burger Road 9,+37065020003,burger@nightbite.local,Burgers|Fast Food,2025-11-01
+REST004,Green Bowl,Vilnius,LT,Lithuania,Healthy Lane 3,+37065020004,green@nightbite.local,Healthy|Vegan,2025-11-15
+REST005,Taco Night,Klaipeda,LT,Lithuania,Taco Square 2,+37065020005,taco@nightbite.local,Mexican|Fast Food,2025-12-03
+REST006,Pasta House,Kaunas,LT,Lithuania,Pasta str. 18,+37065020006,pasta@nightbite.local,Italian|Pasta,2025-12-11

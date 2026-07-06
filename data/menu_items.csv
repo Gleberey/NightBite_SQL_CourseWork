@@ -1,0 +1,31 @@
+restaurant_code,item_code,item_name,menu_category_name,price,is_available
+REST001,ITM001,Margherita Pizza,Pizza,8.5,1
+REST001,ITM002,Pepperoni Pizza,Pizza,9.9,1
+REST001,ITM003,Four Cheese Pizza,Pizza,10.5,1
+REST001,ITM004,Garlic Dip,Sauce,1.2,1
+REST001,ITM005,Cola 0.5L,Drinks,2.0,1
+REST002,ITM006,Salmon Sushi Set,Sushi,14.9,1
+REST002,ITM007,California Roll,Sushi,9.5,1
+REST002,ITM008,Miso Soup,Soup,4.2,1
+REST002,ITM009,Edamame,Snacks,3.9,1
+REST002,ITM010,Green Tea,Drinks,2.5,1
+REST003,ITM011,Classic Burger,Burgers,8.9,1
+REST003,ITM012,Cheese Burger,Burgers,9.5,1
+REST003,ITM013,Double Burger,Burgers,12.9,1
+REST003,ITM014,French Fries,Snacks,3.2,1
+REST003,ITM015,Lemonade,Drinks,2.7,1
+REST004,ITM016,Chicken Bowl,Bowls,10.9,1
+REST004,ITM017,Vegan Bowl,Bowls,9.9,1
+REST004,ITM018,Falafel Wrap,Wraps,7.8,1
+REST004,ITM019,Smoothie,Drinks,4.5,1
+REST004,ITM020,Protein Salad,Salads,8.7,1
+REST005,ITM021,Beef Taco,Tacos,5.9,1
+REST005,ITM022,Chicken Taco,Tacos,5.5,1
+REST005,ITM023,Nachos,Snacks,6.2,1
+REST005,ITM024,Quesadilla,Mexican,7.9,1
+REST005,ITM025,Mango Lemonade,Drinks,3.1,1
+REST006,ITM026,Carbonara,Pasta,11.5,1
+REST006,ITM027,Bolognese,Pasta,10.9,1
+REST006,ITM028,Pesto Pasta,Pasta,10.4,1
+REST006,ITM029,Tiramisu,Desserts,5.2,1
+REST006,ITM030,Mineral Water,Drinks,1.9,1

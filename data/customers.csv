@@ -1,0 +1,13 @@
+customer_code,first_name,last_name,email,phone,city_name,country_code,country_name,street,house_number,postal_code,address_label,created_at
+CUST001,Gleb,Gremyako,gleb.gremyako@example.com,+37060010001,Vilnius,LT,Lithuania,Gedimino pr.,12,01103,Home,2026-01-10 10:00:00
+CUST002,Anna,Kovalenko,anna.kovalenko@example.com,+37060010002,Vilnius,LT,Lithuania,Pylimo g.,22,01117,Home,2026-01-12 12:20:00
+CUST003,Maksim,Petrov,maksim.petrov@example.com,+37060010003,Kaunas,LT,Lithuania,Laisves al.,45,44246,Home,2026-01-18 09:30:00
+CUST004,Karolina,Nowak,karolina.nowak@example.com,+37060010004,Vilnius,LT,Lithuania,Konstitucijos pr.,7,09308,Home,2026-01-20 14:10:00
+CUST005,Dmitry,Ivanov,dmitry.ivanov@example.com,+37060010005,Klaipeda,LT,Lithuania,Taikos pr.,31,91135,Home,2026-02-03 18:00:00
+CUST006,Egle,Kazlauskaite,egle.kazlauskaite@example.com,+37060010006,Vilnius,LT,Lithuania,Ozo g.,18,08243,Home,2026-02-07 11:15:00
+CUST007,Jonas,Petraitis,jonas.petraitis@example.com,+37060010007,Kaunas,LT,Lithuania,Kestucio g.,9,44320,Home,2026-02-18 20:05:00
+CUST008,Sofia,Melnik,sofia.melnik@example.com,+37060010008,Vilnius,LT,Lithuania,Ukmerges g.,120,08105,Home,2026-03-01 08:45:00
+CUST009,Artem,Sokolov,artem.sokolov@example.com,+37060010009,Klaipeda,LT,Lithuania,H. Manto g.,14,92131,Home,2026-03-11 16:50:00
+CUST010,Ieva,Butkute,ieva.butkute@example.com,+37060010010,Vilnius,LT,Lithuania,Subaciaus g.,5,01302,Home,2026-03-19 17:25:00
+CUST011,Pavel,Smirnov,pavel.smirnov@example.com,+37060010011,Kaunas,LT,Lithuania,Savanoriu pr.,110,44146,Home,2026-04-02 13:15:00
+CUST012,Maria,Zhuk,maria.zhuk@example.com,+37060010012,Vilnius,LT,Lithuania,Naugarduko g.,41,03227,Home,2026-04-09 19:40:00

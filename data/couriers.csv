@@ -1,0 +1,6 @@
+courier_code,first_name,last_name,phone,transport_type,hire_date
+COUR001,Tomas,Jankauskas,+37064030001,Bike,2025-11-01
+COUR002,Nikita,Volkov,+37064030002,Car,2025-11-15
+COUR003,Marta,Zielinska,+37064030003,Scooter,2025-12-01
+COUR004,Darius,Petrauskas,+37064030004,Bike,2026-01-05
+COUR005,Ali,Hassan,+37064030005,Car,2026-01-16
