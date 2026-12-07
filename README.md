@@ -16,6 +16,7 @@ NightBite stores customers, addresses, restaurants, menus, orders, payments, cou
 - `scripts/04_etl_oltp_to_olap.sql` — rerunnable ETL script from OLTP to OLAP.
 - `scripts/05_queries_oltp.sql` — 3 analytical queries based on OLTP.
 - `scripts/06_queries_olap.sql` — 3 analytical queries based on OLAP.
+- `scripts/07_separate_dwh_fdw.sql` — optional: connects a separate DWH database to the OLTP database (`postgres_fdw`).
 - `tests/assert_consistency.sql` — OLTP ↔ OLAP reconciliation checks (fails if any check fails).
 - `schemas/` — OLTP and OLAP schema pictures and DOT sources.
 - `docs/NightBite_Implementation.docx` / `.doc` — implementation document (OLTP, OLAP, keys, ETL, queries, Power BI, run order).
@@ -80,9 +81,24 @@ Remove-Item Env:PGOPTIONS
 
 A run whose timestamp is not later than the current version of a changed restaurant is refused and the whole ETL transaction is rolled back.
 
-## Separate OLAP database
+## Separate OLAP database (optional deployment)
 
-In this version `nb_oltp` and `nb_olap` are separate schemas of one PostgreSQL database. Moving `nb_olap` to its own database (for example with `postgres_fdw`) is possible without changing the scripts; it also changes the database name in the Power BI connection.
+By default (commands above) `nb_oltp` and `nb_olap` are separate schemas of one database. The same scripts can also run with the OLTP and the DWH in two separate PostgreSQL databases; the DWH reads the OLTP through `postgres_fdw` (`scripts/07_separate_dwh_fdw.sql` imports `nb_oltp` as foreign tables, nothing else changes):
+
+```bash
+psql -c "CREATE DATABASE nightbite_oltp"
+psql -c "CREATE DATABASE nightbite_dwh"
+psql -v ON_ERROR_STOP=1 -d nightbite_oltp -f scripts/01_create_oltp.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_oltp -f scripts/02_load_csv_oltp.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_dwh -v oltp_host=localhost -v oltp_port=5432 -v oltp_db=nightbite_oltp -v oltp_user=postgres -v oltp_password=<password> -f scripts/07_separate_dwh_fdw.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_dwh -f scripts/03_create_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_dwh -f scripts/04_etl_oltp_to_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_dwh -f tests/assert_consistency.sql
+psql -d nightbite_oltp -f scripts/05_queries_oltp.sql
+psql -d nightbite_dwh -f scripts/06_queries_olap.sql
+```
+
+The password is given on the command line and kept by PostgreSQL in the user mapping of `nightbite_dwh`; it is not stored in the repository. `postgres_fdw` is part of the standard PostgreSQL installation. In this mode Power BI must use the database `nightbite_dwh` (Transform data → Data source settings → Change Source).
 
 ## Power BI
 
