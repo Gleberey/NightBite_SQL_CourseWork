@@ -41,10 +41,24 @@ Total Revenue = SUM(fact_order_daily[total_revenue])
 Total Orders = SUM(fact_order_daily[total_orders])
 Completed Orders = SUM(fact_order_daily[completed_orders])
 Cancelled Orders = SUM(fact_order_daily[cancelled_orders])
-Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+Revenue Orders = SUM(fact_order_daily[revenue_orders])
+Gross Order Value = SUM(fact_order_daily[gross_order_value])
+Refunded Amount = SUM(fact_order_daily[refunded_amount])
+Average Order Value = DIVIDE([Total Revenue], [Revenue Orders])
 Quantity Sold = SUM(fact_item_sales_daily[quantity_sold])
 Item Revenue = SUM(fact_item_sales_daily[gross_revenue])
 ```
+
+Metric definitions (the same in the OLTP queries and in the DWH):
+
+- `total_revenue` - net revenue: orders with status DELIVERED and payment PAID.
+- `gross_order_value` - value of all placed orders, any status.
+- `refunded_amount` - value of orders whose payment was REFUNDED.
+- `revenue_orders` - number of DELIVERED + PAID orders (denominator of the average order value).
+
+Note: `dim_restaurant` is SCD Type 2. After a restaurant is renamed, a slicer on
+`restaurant_name` shows the old and the new name; facts stay on the version that was valid
+when the order was placed.
 
 ## 4. Required slicers
 
