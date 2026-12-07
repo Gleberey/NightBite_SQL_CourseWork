@@ -4,7 +4,8 @@ digraph OLTP {
   node [shape=record, fontsize=9];
   edge [fontsize=8];
 
-  city [label="{city|PK city_id\lcity_name\lcountry_code\lcountry_name\l}"];
+  country [label="{country|PK country_code\lUK country_name\l}"];
+  city [label="{city|PK city_id\lcity_name\lFK country_code\l}"];
   customer [label="{customer|PK customer_id\lUK customer_code\lfirst_name\llast_name\lemail\lphone\l}"];
   address [label="{address|PK address_id\lFK customer_id\lFK city_id\lstreet\lhouse_number\laddress_label\l}"];
   restaurant [label="{restaurant|PK restaurant_id\lUK restaurant_code\lFK city_id\lrestaurant_name\lstreet\lphone\lemail\l}"];
@@ -14,10 +15,11 @@ digraph OLTP {
   menu_item [label="{menu_item|PK menu_item_id\lUK item_code\lFK restaurant_id\lFK menu_category_id\litem_name\lprice\l}"];
   courier [label="{courier|PK courier_id\lUK courier_code\lname\lphone\ltransport_type\l}"];
   app_order [label="{app_order|PK order_id\lUK order_code\lFK customer_id\lFK restaurant_id\lFK delivery_address_id\lFK courier_id\lorder_time\lstatus\l}"];
-  order_item [label="{order_item|PK order_item_id\lFK order_id\lFK menu_item_id\lquantity\lunit_price\l}"];
+  order_item [label="{order_item|PK order_item_id\lFK order_id\lFK menu_item_id\lquantity\lunit_price (price at order time)\l}"];
   payment [label="{payment|PK payment_id\lUK payment_code\lFK order_id\lmethod\lstatus\lamount\l}"];
-  review [label="{review|PK review_id\lFK order_id\lrating\lcomment\l}"];
+  review [label="{review|PK review_id\lFK/UK order_id\lrating\lcomment_text\lcreated_at\l}"];
 
+  country -> city [label="1:N"];
   customer -> address [label="1:N"];
   city -> address [label="1:N"];
   city -> restaurant [label="1:N"];
