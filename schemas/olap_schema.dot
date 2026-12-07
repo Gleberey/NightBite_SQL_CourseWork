@@ -7,12 +7,12 @@ digraph OLAP {
   dim_date [label="{dim_date|PK date_key\lfull_date\lday\lweek\lmonth\lquarter\lyear\l}"];
   dim_city [label="{dim_city|PK city_key\lcity_name\lcountry_code\lcountry_name\l}"];
   dim_customer [label="{dim_customer|PK customer_key\lUK customer_code\lfull_name\lemail\lFK city_key\l}"];
-  dim_restaurant [label="{dim_restaurant SCD2|PK restaurant_key\lrestaurant_code\lrestaurant_name\lFK city_key\lsource_hash\lvalid_from\lvalid_to\lis_current\l}"];
+  dim_restaurant [label="{dim_restaurant SCD2|PK restaurant_key\lrestaurant_code\lrestaurant_name\lFK city_key\lsource_hash\lvalid_from (timestamp)\lvalid_to (timestamp)\lis_current\l}"];
   dim_restaurant_category [label="{dim_restaurant_category|PK category_key\lcategory_name\l}"];
   bridge_restaurant_category [label="{bridge_restaurant_category|PK/FK restaurant_key\lPK/FK category_key\l}"];
   dim_menu_category [label="{dim_menu_category|PK menu_category_key\lmenu_category_name\l}"];
   dim_menu_item [label="{dim_menu_item|PK menu_item_key\lUK item_code\lrestaurant_code\litem_name\lFK menu_category_key\lcurrent_price\l}"];
-  fact_order_daily [label="{fact_order_daily|PK date_key\lPK restaurant_key\lPK customer_city_key\ltotal_orders\lcompleted_orders\lcancelled_orders\ldistinct_customers\ltotal_revenue\lavg_order_value\l}"];
+  fact_order_daily [label="{fact_order_daily|PK date_key\lPK restaurant_key\lPK customer_city_key\ltotal_orders\lcompleted_orders\lcancelled_orders\ldistinct_customers\lrevenue_orders\lgross_order_value\ltotal_revenue\lrefunded_amount\lavg_order_value\l}"];
   fact_item_sales_daily [label="{fact_item_sales_daily|PK date_key\lPK restaurant_key\lPK menu_item_key\lorders_count\lquantity_sold\lgross_revenue\l}"];
 
   dim_city -> dim_customer [label="1:N"];

@@ -6,11 +6,18 @@ DROP SCHEMA IF EXISTS nb_oltp CASCADE;
 CREATE SCHEMA nb_oltp;
 SET search_path TO nb_oltp;
 
+-- Country is a separate table so that country_name depends only on its own key
+-- (country_code). Keeping it inside city was a transitive dependency
+-- city_id -> country_code -> country_name, i.e. a 3NF violation.
+CREATE TABLE country (
+    country_code   CHAR(2) PRIMARY KEY CHECK (country_code ~ '^[A-Z]{2}$'),
+    country_name   VARCHAR(100) NOT NULL UNIQUE
+);
+
 CREATE TABLE city (
     city_id        SERIAL PRIMARY KEY,
     city_name      VARCHAR(100) NOT NULL,
-    country_code   CHAR(2) NOT NULL,
-    country_name   VARCHAR(100) NOT NULL,
+    country_code   CHAR(2) NOT NULL REFERENCES country(country_code),
     CONSTRAINT uq_city UNIQUE (city_name, country_code)
 );
 
@@ -102,6 +109,8 @@ CREATE TABLE order_item (
     order_id       INT NOT NULL REFERENCES app_order(order_id) ON DELETE CASCADE,
     menu_item_id   INT NOT NULL REFERENCES menu_item(menu_item_id),
     quantity       INT NOT NULL CHECK (quantity > 0),
+    -- Price at the moment the order was placed. It is captured once and is never
+    -- overwritten by later menu price changes (see 02_load_csv_oltp.sql).
     unit_price     NUMERIC(10,2) NOT NULL CHECK (unit_price > 0),
     CONSTRAINT uq_order_item UNIQUE (order_id, menu_item_id)
 );
