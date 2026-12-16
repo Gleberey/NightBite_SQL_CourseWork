@@ -4,12 +4,12 @@ Report title: **NightBite Food Delivery Analytics**
 
 ## 1. Connect to data
 
-In Power BI Desktop:
+Open `docs/sql.pbix` in Power BI Desktop. The report imports ten tables from `nb_olap` on PostgreSQL at `localhost:5432`. The database is `nightbite_defense`. Follow the README for a fresh installation. On an existing installation, run the consistency checks before refreshing.
 
-1. Get Data -> PostgreSQL database.
-2. Server: your PostgreSQL server, for example `localhost`.
-3. Database: `nightbite_coursework`.
-4. Select these tables from schema `nb_olap`:
+Each query starts with `PostgreSQL.Database("localhost", "nightbite_defense", [CreateNavigationProperties=false])`. This disables automatic navigation columns. Model relationships remain explicit. If prompted, enter database credentials locally. For another installation, change the source for all ten queries and check the schema before saving.
+
+Imported tables include `dim_customer` and the following nine tables.
+
    - `fact_order_daily`
    - `fact_item_sales_daily`
    - `dim_date`
@@ -34,19 +34,19 @@ Create or check relationships:
 
 ## 3. Measures
 
-Create these DAX measures:
+The report contains these DAX measures.
 
 ```DAX
-Total Revenue = SUM(fact_order_daily[total_revenue])
-Total Orders = SUM(fact_order_daily[total_orders])
-Completed Orders = SUM(fact_order_daily[completed_orders])
-Cancelled Orders = SUM(fact_order_daily[cancelled_orders])
-Revenue Orders = SUM(fact_order_daily[revenue_orders])
-Gross Order Value = SUM(fact_order_daily[gross_order_value])
-Refunded Amount = SUM(fact_order_daily[refunded_amount])
+Total Revenue = SUM('nb_olap fact_order_daily'[total_revenue])
+Total Orders = SUM('nb_olap fact_order_daily'[total_orders])
+Completed Orders = SUM('nb_olap fact_order_daily'[completed_orders])
+Cancelled Orders = SUM('nb_olap fact_order_daily'[cancelled_orders])
+Revenue Orders = SUM('nb_olap fact_order_daily'[revenue_orders])
+Gross Order Value = SUM('nb_olap fact_order_daily'[gross_order_value])
+Refunded Amount = SUM('nb_olap fact_order_daily'[refunded_amount])
 Average Order Value = DIVIDE([Total Revenue], [Revenue Orders])
-Quantity Sold = SUM(fact_item_sales_daily[quantity_sold])
-Item Revenue = SUM(fact_item_sales_daily[gross_revenue])
+Quantity Sold = SUM('nb_olap fact_item_sales_daily'[quantity_sold])
+Items Revenue = SUM('nb_olap fact_item_sales_daily'[gross_revenue])
 ```
 
 Metric definitions (the same in the OLTP queries and in the DWH):
@@ -60,40 +60,15 @@ Note: `dim_restaurant` is SCD Type 2. After a restaurant is renamed, a slicer on
 `restaurant_name` shows the old and the new name; facts stay on the version that was valid
 when the order was placed.
 
-## 4. Required slicers
+## 4. Delivery overview
 
-Use at least two slicers:
+The Restaurant and Year slicers default to All. The five cards show Total Revenue, Total Orders, Revenue Orders, Average Order Value and Quantity Sold. The month chart sorts month_name by month_number. The other visuals compare revenue by restaurant, quantity by menu category and revenue by delivery city on Azure Maps.
 
-1. Year / Month slicer from `dim_date[year_number]` and `dim_date[month_number]`.
-2. Restaurant slicer from `dim_restaurant[restaurant_name]`.
+## 5. Refresh checks
 
-Optional third slicer:
+This report loads tables sequentially. In Power BI Desktop, open **File → Options and settings → Options → Current File → Data Load**. Under **Parallel loading of tables**, keep **One (disable parallel loading)** selected. With the default setting, the first refresh in a new Desktop process intermittently reported a cyclic reference. Test the first refresh after reopening the file. A successful retry alone can hide this issue.
 
-3. City slicer from `dim_city[city_name]`.
-
-## 5. Required visual components
-
-Create at least three visuals:
-
-1. **Line chart**: Monthly revenue trend.
-   - X-axis: `dim_date[month_number]`
-   - Legend: `dim_date[year_number]`
-   - Y-axis: `[Total Revenue]`
-
-2. **Bar chart**: Revenue by restaurant.
-   - Axis: `dim_restaurant[restaurant_name]`
-   - Values: `[Total Revenue]`
-
-3. **Column chart or donut chart**: Quantity sold by menu category.
-   - Axis/Legend: `dim_menu_category[menu_category_name]`
-   - Values: `[Quantity Sold]`
-
-Useful additional cards:
-
-- Card: `[Total Revenue]`
-- Card: `[Total Orders]`
-- Card: `[Average Order Value]`
-
-## 6. What to write in the report
-
-The dashboard shows how NightBite performs by month, restaurant, city and menu category. It helps answer which restaurants generate the highest revenue, which categories are sold most often, and how order activity changes over time.
+1. Select **Home → Refresh** and wait for all queries to finish. A failed refresh can leave cached figures visible.
+2. Check 1,705.20 revenue, 70 orders, 58 revenue orders, 29.40 average order value and 224 units. Items Revenue should also be 1,705.20.
+3. Select Burger Lab and 2026. Expect 434.60 revenue, 15 orders, 15 revenue orders, 28.97 average order value and 55 units.
+4. Reset both slicers to All, save, close Desktop, reopen the PBIX and refresh again. If a column is missing, verify that all queries use the same current database and that scripts 03 and 04 were applied during initial setup. Avoid rebuilding populated schemas.

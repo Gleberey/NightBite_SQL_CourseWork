@@ -25,22 +25,22 @@ NightBite stores customers, addresses, restaurants, menus, orders, payments, cou
 
 ## How to run
 
-Create a PostgreSQL database, for example:
+For a fresh installation, create an empty PostgreSQL database on localhost (port 5432). Scripts 01 and 03 drop and rebuild their schemas. If the defense database is already populated, skip setup and run the consistency checks first.
 
 ```sql
-CREATE DATABASE nightbite_coursework;
+CREATE DATABASE nightbite_defense;
 ```
 
 Then run from the project root (Windows PowerShell or bash; `ON_ERROR_STOP` stops at the first error):
 
 ```bash
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f scripts/01_create_oltp.sql
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f scripts/02_load_csv_oltp.sql
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f scripts/03_create_olap.sql
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f scripts/04_etl_oltp_to_olap.sql
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f tests/assert_consistency.sql
-psql -d nightbite_coursework -f scripts/05_queries_oltp.sql
-psql -d nightbite_coursework -f scripts/06_queries_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f scripts/01_create_oltp.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f scripts/02_load_csv_oltp.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f scripts/03_create_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f scripts/04_etl_oltp_to_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f tests/assert_consistency.sql
+psql -d nightbite_defense -f scripts/05_queries_oltp.sql
+psql -d nightbite_defense -f scripts/06_queries_olap.sql
 ```
 
 Important: run `02_load_csv_oltp.sql` from the project root because it uses paths like `data/customers.csv`.
@@ -75,7 +75,7 @@ With the CSV data: net revenue 1705.20, gross order value 2014.40, refunded 132.
 
 ```powershell
 $env:PGOPTIONS = "-c nightbite.etl_ts=2026-12-08T10:00:00"
-psql -v ON_ERROR_STOP=1 -d nightbite_coursework -f scripts/04_etl_oltp_to_olap.sql
+psql -v ON_ERROR_STOP=1 -d nightbite_defense -f scripts/04_etl_oltp_to_olap.sql
 Remove-Item Env:PGOPTIONS
 ```
 
@@ -102,4 +102,4 @@ The password is given on the command line and kept by PostgreSQL in the user map
 
 ## Power BI
 
-Connect Power BI to the PostgreSQL database and load tables from `nb_olap`. Follow `docs/PowerBI_Guide.md`. After running the updated scripts, press **Refresh** in Power BI Desktop: the existing fields keep their names; `fact_order_daily` gets the new columns `revenue_orders`, `gross_order_value`, `refunded_amount`, and `total_revenue` now contains net revenue (DELIVERED + PAID).
+Open `docs/sql.pbix` in Power BI Desktop. All ten Import queries use `localhost:5432/nightbite_defense` and schema `nb_olap`. Run **Home → Refresh** after the ETL. With both slicers set to All, verify 70 orders, 58 revenue orders, 1,705.20 total revenue, 29.40 average order value and 224 units sold. See [the Power BI guide](docs/PowerBI_Guide.md).
